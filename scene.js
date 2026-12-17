@@ -146,17 +146,17 @@ installWraps(group,paint,$('colors'),$('finish'),()=>{dirty=true})
 const hint=$('hint')
 hint.textContent=navigator.maxTouchPoints?'Drag to orbit  ·  Pinch to zoom':'Drag to orbit  ·  Scroll to zoom'
 let hintTimer
-function showHint(){
+function showHint(nextGap=30000){
  hint.classList.add('show')
  hintTimer=setTimeout(()=>{
   hint.classList.remove('show')
-  hintTimer=setTimeout(showHint,12000)
+  hintTimer=setTimeout(showHint,nextGap)
  },2000)
 }
 function activity(){
  clearTimeout(hintTimer)
  hint.classList.remove('show')
- if(!document.hidden&&!points.size)hintTimer=setTimeout(showHint,7000)
+ if(!document.hidden&&!points.size)hintTimer=setTimeout(()=>showHint(12000),7000)
 }
 for(const event of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture','wheel','keydown','click']){
  window.addEventListener(event,activity,{passive:true})
