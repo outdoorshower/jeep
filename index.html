@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gladiator Rubicon · Duval Agents</title>
+<meta name="description" content="Explore a 3D interpretation of the lifted 2021 Jeep Gladiator Rubicon on the Jacksonville riverfront.">
+<link rel="icon" href="./steering-wheel.png" type="image/png" sizes="180x180">
+<link rel="icon" href="./steering-wheel.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="./steering-wheel.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141927 url(./river.png) center/100% 100% no-repeat;color:white;font:14px Arial,sans-serif;overflow:hidden;height:100dvh}
+body:before{content:'';position:absolute;inset:0;background:linear-gradient(#07112780,transparent 27%,transparent 65%,#070917aa);pointer-events:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;height:100dvh;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer,.row,.pill,button,a{display:flex;align-items:center;gap:10px}
+header,footer{position:absolute;left:3.3vw;right:3.3vw;justify-content:space-between;pointer-events:none}
+header{top:5vh}footer{bottom:5vh}
+button,a,.pill{pointer-events:auto;background:#11172080;backdrop-filter:blur(20px);border:1px solid #ffffff42;color:inherit;border-radius:32px;justify-content:center;text-decoration:none}
+button,a{cursor:pointer;width:46px;height:46px;font:inherit;transition:background .2s}
+button:hover,a:hover,button[aria-pressed=true]:not([data-color]){background:#ffffff40}
+a{width:auto;padding:0 20px;font-weight:bold}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:clamp(26px,3vw,49px);letter-spacing:-.05em;margin:4px 0;font-weight:700;line-height:1}
+small{font-size:11px;letter-spacing:.23em;font-weight:700}
+.pill{padding:5px;gap:2px}.pill button{background:transparent;backdrop-filter:none;border:0;width:40px;height:40px}.pill button:hover{background:#ffffff24}
+[data-color]:before{content:'';display:block;width:26px;height:26px;border-radius:50%;background:var(--swatch);box-shadow:inset 0 0 0 1px #ffffff42,inset 0 5px 8px #fff3}
+[data-color][aria-pressed=true]:before{outline:2px solid white;outline-offset:3px}
+
+
+#fallback{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+@media(max-aspect-ratio:1/1){body{background:linear-gradient(transparent 59%,#141927 74%),url(./river.png) 66% top/auto 75% no-repeat,#141927}header{top:max(4dvh,env(safe-area-inset-top))}header,footer{left:5vw;right:5vw}footer{bottom:max(4dvh,env(safe-area-inset-bottom));flex-direction:column;gap:14px}a{font-size:12px;padding:0 13px;height:40px}#full{display:none}h1{font-size:clamp(16px,5.25vw,32px)}small{font-size:9px}}
+
+@media(max-width:850px) and (orientation:landscape){h1{font-size:23px}header{top:4vh}footer{bottom:3vh}}
+.finishes{position:relative}
+#colors button{-webkit-tap-highlight-color:transparent}
+#finish{position:absolute;bottom:calc(100% + 9px);width:100%;text-align:center;font-size:13px;font-weight:bold;text-shadow:0 1px 5px #000}
+
+@media(orientation:landscape) and (max-width:620px){footer{left:1vw;right:1vw}.pill button{width:35px}}
+
+body.trail{background-image:url(./trail.png)}
+.modes{position:absolute;left:50%;transform:translateX(-50%);background:#10141beb}
+.modes button[data-mode]{width:auto;padding:0 13px;font-size:13px;font-weight:600}
+.modes button[data-mode][aria-pressed=true]{color:#111827;background:#fff7ed}
+
+@media(orientation:portrait){
+ body.trail{background-image:linear-gradient(transparent 59%,#141927 74%),url(./trail.png),none}
+ footer{gap:9px}
+ .modes{position:static;transform:none;width:min(96vw,355px)}
+ .modes button[data-mode]{padding:0 2px;flex:auto;font-size:clamp(11px,3.3vw,13px)}
+ 
+}
+@media(orientation:landscape) and (max-width:1020px){
+ .modes{top:calc(-100dvh + 100% + 24px);left:56%}
+ .modes button[data-mode]{padding:0 6px;font-size:12px}
+ #full{display:none}
+}
+@media(orientation:landscape) and (max-width:780px){
+ .modes{left:52%;top:calc(-100dvh + 100% + 17px)}
+ header h1{font-size:17px}
+ header a{font-size:12px;padding:0 10px;height:36px}
+ #finish{display:none}
+ .modes button{height:32px}
+}
+@media(orientation:landscape) and (max-width:660px){
+ header h1{max-width:90px}
+ .modes{left:48%}
+ .modes button[data-mode]{padding:0 4px;font-size:11px}
+}
+@font-face{font-family:Racing;src:url(./racing.ttf) format('truetype');font-display:swap}
+#price{position:absolute;left:50%;bottom:calc(5vh + 63px);transform:translateX(-50%) rotate(-3deg);pointer-events:none;color:#ffdf36;font:400 clamp(34px,5.6dvh,60px)/1 Racing,Impact,sans-serif;letter-spacing:-.035em;text-shadow:0 2px #a25209,0 4px #15111a,0 5px 12px #080718cc;-webkit-text-stroke:3px #201724;paint-order:stroke fill}
+@media(orientation:portrait){
+ #price{bottom:calc(max(4dvh,env(safe-area-inset-bottom)) + 152px);font-size:clamp(34px,6.4dvh,60px)}
+}
+@media(orientation:landscape) and (max-width:1020px){
+ #price{bottom:5vh;font-size:min(5.5vw,36px)}
+}
+@media(orientation:landscape) and (max-width:735px){
+ #price{bottom:auto;left:auto;right:4vw;top:calc(4vh + 54px);transform:rotate(-3deg);font-size:4vw}
+}
+#hint{position:fixed;left:50%;transform:translate(-50%,-50%);padding:9px 16px;white-space:nowrap;pointer-events:none;border-radius:30px;background:#0b101bd9;border:1px solid #ffffff50;box-shadow:0 3px 20px #0004;font:600 13px Arial,sans-serif;opacity:0;transition:opacity .18s}
+#hint.show{opacity:1}
+@media(orientation:landscape) and (min-width:1021px){
+ .modes{position:static;transform:none}
+ #price{bottom:calc(5vh + 4px)}
+}
+</style></head>
+<body>
+<img id="fallback" alt="Graphite Jeep Gladiator Rubicon" src="./preview.jpg?v=phone3">
+<header><div><small>2021 &nbsp; / &nbsp; JEEP</small><h1>Gladiator Rubicon</h1></div>
+<div class="row"><a href="https://jeep.duvalsoftware.com/">View listing <svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<button id="full" title="Fullscreen" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div></header>
+<div id="hint" aria-hidden="true"></div>
+<div id="price">$35,000</div>
+<footer><div class="finishes"><output id="finish" aria-live="polite">Graphite</output><div class="pill" role="group" aria-label="Body wraps" id="colors"></div></div>
+<div class="pill modes" role="group" aria-label="Driving animations">
+<button id="play" aria-label="Pause" title="Pause"><svg viewBox="0 0 24 24"><path style="stroke-width:3" d="M8 5v14M16 5v14"/></svg></button>
+<button data-mode="Drive" aria-pressed="true">Drive</button>
+<button data-mode="Reverse" aria-pressed="false">Reverse</button>
+<button data-mode="Trail" aria-pressed="false">Trail</button>
+<button data-mode="Ramps" aria-pressed="false">Ramps</button>
+</div></footer>
+<script type="module">import('./scene.js?v=orbit3s').catch(e=>{console.error(e);document.querySelector('#fallback').style.display='block';document.querySelector('footer').hidden=true;document.querySelector('footer').style.display='none';document.querySelector('#fallback').alt='Jeep Gladiator Rubicon · 3D requires WebGL'})</script>
+</body></html>
